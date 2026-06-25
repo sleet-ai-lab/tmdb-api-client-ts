@@ -1,0 +1,39 @@
+{
+  "name": "tmdb-api-client",
+  "version": "0.1.0",
+  "module": "dist/index.js",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist/**/*",
+    "README.md",
+    "LICENSE"
+  ],
+  "homepage": "https://github.com/sleet-ai-lab/tmdb-api-client",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sleet-ai-lab/tmdb-api-client.git"
+  },
+  "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "bun run tsc -p tsconfig.build.json",
+    "typecheck": "bun run tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "typescript": "^5"
+  },
+  "dependencies": {
+    "zod": "^4.4.3"
+  }
+}
