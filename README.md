@@ -22,7 +22,7 @@ bun publish --access public
 
 ---
 
-this package contains some logic for interacting with a few api's
+this package contains some logic for interacting with a tmdb's api
 
 client_tmdb
 - `src/clients/TMDB`
