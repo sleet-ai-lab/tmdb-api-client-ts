@@ -10,8 +10,9 @@ import type {
 
 // Zod schema for the flat string list returned by
 // `GET /v3/configuration/primary_translations`.
-export const TMDB_CONFIGURATION_PRIMARY_TRANSLATIONS_TYPE_Z_CONST = z
-  .array(z.string()) satisfies z.ZodType<TMDB_CONFIGURATION_PRIMARY_TRANSLATION_TYPE>;
+export const TMDB_CONFIGURATION_PRIMARY_TRANSLATIONS_TYPE_Z_CONST = z.array(
+  z.string(),
+) satisfies z.ZodType<TMDB_CONFIGURATION_PRIMARY_TRANSLATION_TYPE>;
 
 // Zod schema for the array-of-objects response of
 // `GET /v3/configuration/timezones`.

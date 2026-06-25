@@ -35,8 +35,7 @@ export const TMDB_ENDPOINTS_V3 = {
   AUTH_SESSION_NEW: "/authentication/session/new",
   AUTH_SESSION_CONVERT_V4: "/authentication/session/convert/4",
   AUTH_TOKEN_NEW: "/authentication/token/new",
-  AUTH_TOKEN_VALIDATE_WITH_LOGIN:
-    "/authentication/token/validate_with_login",
+  AUTH_TOKEN_VALIDATE_WITH_LOGIN: "/authentication/token/validate_with_login",
   AUTH_SESSION: "/authentication/session",
 
   // ---- certifications ----
@@ -188,20 +187,18 @@ export const TMDB_ENDPOINTS_V3 = {
   TV_VIDEOS: "/tv/{tv_id}/videos",
   TV_WATCH_PROVIDERS: "/tv/{tv_id}/watch/providers",
   TV_SEASON: "/tv/{tv_id}/season/{season_number}",
-  TV_SEASON_ACCOUNT_STATES:
-    "/tv/{tv_id}/season/{season_number}/account_states",
+  TV_SEASON_ACCOUNT_STATES: "/tv/{tv_id}/season/{season_number}/account_states",
   TV_SEASON_AGGREGATE_CREDITS:
     "/tv/{tv_id}/season/{season_number}/aggregate_credits",
   TV_SEASON_CREDITS: "/tv/{tv_id}/season/{season_number}/credits",
-  TV_SEASON_EXTERNAL_IDS:
-    "/tv/{tv_id}/season/{season_number}/external_ids",
+  TV_SEASON_EXTERNAL_IDS: "/tv/{tv_id}/season/{season_number}/external_ids",
   TV_SEASON_IMAGES: "/tv/{tv_id}/season/{season_number}/images",
-  TV_SEASON_TRANSLATIONS:
-    "/tv/{tv_id}/season/{season_number}/translations",
+  TV_SEASON_TRANSLATIONS: "/tv/{tv_id}/season/{season_number}/translations",
   TV_SEASON_VIDEOS: "/tv/{tv_id}/season/{season_number}/videos",
   TV_SEASON_WATCH_PROVIDERS:
     "/tv/{tv_id}/season/{season_number}/watch/providers",
-  TV_SEASON_EPISODE: "/tv/{tv_id}/season/{season_number}/episode/{episode_number}",
+  TV_SEASON_EPISODE:
+    "/tv/{tv_id}/season/{season_number}/episode/{episode_number}",
   TV_SEASON_EPISODE_ACCOUNT_STATES:
     "/tv/{tv_id}/season/{season_number}/episode/{episode_number}/account_states",
   TV_SEASON_EPISODE_CREDITS:

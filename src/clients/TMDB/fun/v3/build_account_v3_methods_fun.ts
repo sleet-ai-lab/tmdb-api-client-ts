@@ -185,9 +185,7 @@ export const build_account_v3_methods_fun = (
         params,
         deps,
       );
-      return tmdb_request_fun<
-        TMDB_PAGINATED_TYPE<TMDB_ACCOUNT_RATED_TV_TYPE>
-      >(
+      return tmdb_request_fun<TMDB_PAGINATED_TYPE<TMDB_ACCOUNT_RATED_TV_TYPE>>(
         deps,
         TMDB_ENDPOINTS_V3.ACCOUNT_RATED_TV,
         { account_id },

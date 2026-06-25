@@ -16,7 +16,10 @@ console.log("regions:", regions.results.length);
 const movie = await TMDB_CLIENT.v3.movie_watch_providers({
   movie_id: 550,
 });
-console.log("US buy providers:", movie.results.US?.buy?.map((p) => p.provider_name));
+console.log(
+  "US buy providers:",
+  movie.results.US?.buy?.map((p) => p.provider_name),
+);
 console.log("US link:", movie.results.US?.link);
 
 // =============================================================================

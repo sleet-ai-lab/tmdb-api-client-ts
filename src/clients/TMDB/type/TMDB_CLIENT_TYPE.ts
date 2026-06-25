@@ -74,25 +74,51 @@ export type TMDB_V3_CLIENT_TYPE = {
     >
   >;
   search_movie: TMDB_METHOD_TYPE<
-    { query: string; page?: number; year?: number; include_adult?: boolean; language?: string; region?: string },
+    {
+      query: string;
+      page?: number;
+      year?: number;
+      include_adult?: boolean;
+      language?: string;
+      region?: string;
+    },
     import("./TMDB_PAGINATED_TYPE").TMDB_PAGINATED_TYPE<
       import("./TMDB_MOVIE_SEARCH_RESULT_TYPE").TMDB_MOVIE_SEARCH_RESULT_TYPE
     >
   >;
   search_multi: TMDB_METHOD_TYPE<
-    { query: string; page?: number; include_adult?: boolean; language?: string; region?: string },
+    {
+      query: string;
+      page?: number;
+      include_adult?: boolean;
+      language?: string;
+      region?: string;
+    },
     import("./TMDB_PAGINATED_TYPE").TMDB_PAGINATED_TYPE<
       import("./TMDB_MULTI_SEARCH_RESULT_TYPE").TMDB_MULTI_SEARCH_RESULT_TYPE
     >
   >;
   search_person: TMDB_METHOD_TYPE<
-    { query: string; page?: number; include_adult?: boolean; language?: string; region?: string },
+    {
+      query: string;
+      page?: number;
+      include_adult?: boolean;
+      language?: string;
+      region?: string;
+    },
     import("./TMDB_PAGINATED_TYPE").TMDB_PAGINATED_TYPE<
       import("./TMDB_PERSON_SEARCH_RESULT_TYPE").TMDB_PERSON_SEARCH_RESULT_TYPE
     >
   >;
   search_tv: TMDB_METHOD_TYPE<
-    { query: string; page?: number; first_air_date_year?: number; include_adult?: boolean; language?: string; region?: string },
+    {
+      query: string;
+      page?: number;
+      first_air_date_year?: number;
+      include_adult?: boolean;
+      language?: string;
+      region?: string;
+    },
     import("./TMDB_PAGINATED_TYPE").TMDB_PAGINATED_TYPE<
       import("./TMDB_TV_SEARCH_RESULT_TYPE").TMDB_TV_SEARCH_RESULT_TYPE
     >
@@ -100,7 +126,11 @@ export type TMDB_V3_CLIENT_TYPE = {
 
   // ---- find (external id → tmdb record) ----
   find: TMDB_METHOD_TYPE<
-    { external_id: string; external_source: TMDB_FIND_EXTERNAL_SOURCE_TYPE; language?: string },
+    {
+      external_id: string;
+      external_source: TMDB_FIND_EXTERNAL_SOURCE_TYPE;
+      language?: string;
+    },
     import("./TMDB_FIND_RESULT_TYPE").TMDB_FIND_RESULT_TYPE
   >;
 
@@ -183,7 +213,7 @@ export type TMDB_V3_CLIENT_TYPE = {
       page?: number;
       "first_air_date.gte"?: string;
       "first_air_date.lte"?: string;
-      "first_air_date_year"?: number;
+      first_air_date_year?: number;
       "vote_average.gte"?: number;
       "vote_average.lte"?: number;
       "vote_count.gte"?: number;
@@ -219,7 +249,10 @@ export type TMDB_V3_CLIENT_TYPE = {
   >;
   movie_alternative_titles: TMDB_METHOD_TYPE<
     { movie_id: number; country?: string },
-    { id: number; titles: import("./TMDB_ALTERNATIVE_TITLE_TYPE").TMDB_ALTERNATIVE_TITLE_TYPE[] }
+    {
+      id: number;
+      titles: import("./TMDB_ALTERNATIVE_TITLE_TYPE").TMDB_ALTERNATIVE_TITLE_TYPE[];
+    }
   >;
   movie_changes: TMDB_METHOD_TYPE<
     { movie_id: number; start_date?: string; end_date?: string; page?: number },
@@ -260,7 +293,10 @@ export type TMDB_V3_CLIENT_TYPE = {
   >;
   movie_release_dates: TMDB_METHOD_TYPE<
     { movie_id: number },
-    { id: number; results: import("./TMDB_RELEASE_DATE_TYPE").TMDB_RELEASE_DATE_GROUP_TYPE[] }
+    {
+      id: number;
+      results: import("./TMDB_RELEASE_DATE_TYPE").TMDB_RELEASE_DATE_GROUP_TYPE[];
+    }
   >;
   movie_reviews: TMDB_METHOD_TYPE<
     { movie_id: number; language?: string; page?: number },
@@ -276,7 +312,10 @@ export type TMDB_V3_CLIENT_TYPE = {
   >;
   movie_translations: TMDB_METHOD_TYPE<
     { movie_id: number },
-    { id: number; translations: import("./TMDB_TRANSLATION_TYPE").TMDB_TRANSLATION_TYPE[] }
+    {
+      id: number;
+      translations: import("./TMDB_TRANSLATION_TYPE").TMDB_TRANSLATION_TYPE[];
+    }
   >;
   movie_videos: TMDB_METHOD_TYPE<
     { movie_id: number; language?: string },
@@ -365,7 +404,10 @@ export type TMDB_V3_CLIENT_TYPE = {
   >;
   tv_alternative_titles: TMDB_METHOD_TYPE<
     { tv_id: number; language?: string },
-    { id: number; results: import("./TMDB_ALTERNATIVE_TITLE_TYPE").TMDB_ALTERNATIVE_TITLE_TYPE[] }
+    {
+      id: number;
+      results: import("./TMDB_ALTERNATIVE_TITLE_TYPE").TMDB_ALTERNATIVE_TITLE_TYPE[];
+    }
   >;
   tv_changes: TMDB_METHOD_TYPE<
     { tv_id: number; start_date?: string; end_date?: string; page?: number },
@@ -373,7 +415,10 @@ export type TMDB_V3_CLIENT_TYPE = {
   >;
   tv_content_ratings: TMDB_METHOD_TYPE<
     { tv_id: number; language?: string },
-    { id: number; results: import("./TMDB_CONTENT_RATING_TYPE").TMDB_CONTENT_RATING_TYPE[] }
+    {
+      id: number;
+      results: import("./TMDB_CONTENT_RATING_TYPE").TMDB_CONTENT_RATING_TYPE[];
+    }
   >;
   tv_credits: TMDB_METHOD_TYPE<
     { tv_id: number; language?: string },
@@ -381,7 +426,10 @@ export type TMDB_V3_CLIENT_TYPE = {
   >;
   tv_episode_groups: TMDB_METHOD_TYPE<
     { tv_id: number; language?: string },
-    { id: number; results: import("./TMDB_TV_EPISODE_GROUP_TYPE").TMDB_TV_EPISODE_GROUP_TYPE[] }
+    {
+      id: number;
+      results: import("./TMDB_TV_EPISODE_GROUP_TYPE").TMDB_TV_EPISODE_GROUP_TYPE[];
+    }
   >;
   tv_external_ids: TMDB_METHOD_TYPE<
     { tv_id: number },
@@ -420,7 +468,10 @@ export type TMDB_V3_CLIENT_TYPE = {
   >;
   tv_screened_theatrically: TMDB_METHOD_TYPE<
     { tv_id: number; language?: string },
-    { id: number; results: { id: number; episode_number: number; season_number: number }[] }
+    {
+      id: number;
+      results: { id: number; episode_number: number; season_number: number }[];
+    }
   >;
   tv_similar: TMDB_METHOD_TYPE<
     { tv_id: number; language?: string; page?: number },
@@ -430,7 +481,10 @@ export type TMDB_V3_CLIENT_TYPE = {
   >;
   tv_translations: TMDB_METHOD_TYPE<
     { tv_id: number },
-    { id: number; translations: import("./TMDB_TRANSLATION_TYPE").TMDB_TRANSLATION_TYPE[] }
+    {
+      id: number;
+      translations: import("./TMDB_TRANSLATION_TYPE").TMDB_TRANSLATION_TYPE[];
+    }
   >;
   tv_videos: TMDB_METHOD_TYPE<
     { tv_id: number; language?: string },
@@ -441,11 +495,22 @@ export type TMDB_V3_CLIENT_TYPE = {
     import("./TMDB_WATCH_PROVIDER_TYPE").TMDB_WATCH_PROVIDERS_BY_COUNTRY_TYPE
   >;
   tv_season: TMDB_METHOD_TYPE<
-    { tv_id: number; season_number: number; language?: string; append_to_response?: string },
+    {
+      tv_id: number;
+      season_number: number;
+      language?: string;
+      append_to_response?: string;
+    },
     import("./TMDB_TV_SEASON_TYPE").TMDB_TV_SEASON_TYPE
   >;
   tv_season_account_states: TMDB_METHOD_TYPE<
-    { tv_id: number; season_number: number; session_id?: string; guest_session_id?: string; language?: string },
+    {
+      tv_id: number;
+      season_number: number;
+      session_id?: string;
+      guest_session_id?: string;
+      language?: string;
+    },
     {
       id: number;
       results: {
@@ -467,7 +532,11 @@ export type TMDB_V3_CLIENT_TYPE = {
         known_for_department: string;
         popularity: number;
         profile_path: string | null;
-        roles: { credit_id: string; character: string; episode_count: number }[];
+        roles: {
+          credit_id: string;
+          character: string;
+          episode_count: number;
+        }[];
         total_episode_count: number;
         order: number;
       }[];
@@ -486,7 +555,12 @@ export type TMDB_V3_CLIENT_TYPE = {
     }
   >;
   tv_season_changes: TMDB_METHOD_TYPE<
-    { season_id: number; start_date?: string; end_date?: string; page?: number },
+    {
+      season_id: number;
+      start_date?: string;
+      end_date?: string;
+      page?: number;
+    },
     import("./TMDB_CHANGES_TYPE").TMDB_CHANGES_TYPE
   >;
   tv_season_credits: TMDB_METHOD_TYPE<
@@ -502,7 +576,12 @@ export type TMDB_V3_CLIENT_TYPE = {
     import("./TMDB_EXTERNAL_IDS_TYPE").TMDB_EXTERNAL_IDS_TYPE
   >;
   tv_season_images: TMDB_METHOD_TYPE<
-    { tv_id: number; season_number: number; language?: string; include_image_language?: string },
+    {
+      tv_id: number;
+      season_number: number;
+      language?: string;
+      include_image_language?: string;
+    },
     {
       id: number;
       posters: import("./TMDB_IMAGE_TYPE").TMDB_IMAGE_TYPE[];
@@ -510,7 +589,10 @@ export type TMDB_V3_CLIENT_TYPE = {
   >;
   tv_season_translations: TMDB_METHOD_TYPE<
     { tv_id: number; season_number: number; language?: string },
-    { id: number; translations: import("./TMDB_TRANSLATION_TYPE").TMDB_TRANSLATION_TYPE[] }
+    {
+      id: number;
+      translations: import("./TMDB_TRANSLATION_TYPE").TMDB_TRANSLATION_TYPE[];
+    }
   >;
   tv_season_videos: TMDB_METHOD_TYPE<
     { tv_id: number; season_number: number; language?: string },
@@ -521,7 +603,13 @@ export type TMDB_V3_CLIENT_TYPE = {
     import("./TMDB_WATCH_PROVIDER_TYPE").TMDB_WATCH_PROVIDERS_BY_COUNTRY_TYPE
   >;
   tv_episode: TMDB_METHOD_TYPE<
-    { tv_id: number; season_number: number; episode_number: number; language?: string; append_to_response?: string },
+    {
+      tv_id: number;
+      season_number: number;
+      episode_number: number;
+      language?: string;
+      append_to_response?: string;
+    },
     {
       id: number;
       name: string;
@@ -541,18 +629,34 @@ export type TMDB_V3_CLIENT_TYPE = {
     }
   >;
   tv_episode_account_states: TMDB_METHOD_TYPE<
-    { tv_id: number; season_number: number; episode_number: number; session_id?: string; guest_session_id?: string },
+    {
+      tv_id: number;
+      season_number: number;
+      episode_number: number;
+      session_id?: string;
+      guest_session_id?: string;
+    },
     {
       id: number;
       rated: { value: number } | boolean;
     }
   >;
   tv_episode_changes: TMDB_METHOD_TYPE<
-    { episode_id: number; start_date?: string; end_date?: string; page?: number },
+    {
+      episode_id: number;
+      start_date?: string;
+      end_date?: string;
+      page?: number;
+    },
     import("./TMDB_CHANGES_TYPE").TMDB_CHANGES_TYPE
   >;
   tv_episode_credits: TMDB_METHOD_TYPE<
-    { tv_id: number; season_number: number; episode_number: number; language?: string },
+    {
+      tv_id: number;
+      season_number: number;
+      episode_number: number;
+      language?: string;
+    },
     {
       id: number;
       cast: import("./TMDB_CAST_MEMBER_TYPE").TMDB_CAST_MEMBER_TYPE[];
@@ -565,18 +669,37 @@ export type TMDB_V3_CLIENT_TYPE = {
     import("./TMDB_EXTERNAL_IDS_TYPE").TMDB_EXTERNAL_IDS_TYPE
   >;
   tv_episode_images: TMDB_METHOD_TYPE<
-    { tv_id: number; season_number: number; episode_number: number; language?: string; include_image_language?: string },
+    {
+      tv_id: number;
+      season_number: number;
+      episode_number: number;
+      language?: string;
+      include_image_language?: string;
+    },
     {
       id: number;
       stills: import("./TMDB_IMAGE_TYPE").TMDB_IMAGE_TYPE[];
     }
   >;
   tv_episode_translations: TMDB_METHOD_TYPE<
-    { tv_id: number; season_number: number; episode_number: number; language?: string },
-    { id: number; translations: import("./TMDB_TRANSLATION_TYPE").TMDB_TRANSLATION_TYPE[] }
+    {
+      tv_id: number;
+      season_number: number;
+      episode_number: number;
+      language?: string;
+    },
+    {
+      id: number;
+      translations: import("./TMDB_TRANSLATION_TYPE").TMDB_TRANSLATION_TYPE[];
+    }
   >;
   tv_episode_videos: TMDB_METHOD_TYPE<
-    { tv_id: number; season_number: number; episode_number: number; language?: string },
+    {
+      tv_id: number;
+      season_number: number;
+      episode_number: number;
+      language?: string;
+    },
     { id: number; results: import("./TMDB_VIDEO_TYPE").TMDB_VIDEO_TYPE[] }
   >;
   tv_episode_group: TMDB_METHOD_TYPE<
@@ -622,7 +745,12 @@ export type TMDB_V3_CLIENT_TYPE = {
     import("./TMDB_PERSON_TYPE").TMDB_PERSON_TYPE
   >;
   person_changes: TMDB_METHOD_TYPE<
-    { person_id: number; start_date?: string; end_date?: string; page?: number },
+    {
+      person_id: number;
+      start_date?: string;
+      end_date?: string;
+      page?: number;
+    },
     import("./TMDB_CHANGES_TYPE").TMDB_CHANGES_TYPE
   >;
   person_combined_credits: TMDB_METHOD_TYPE<
@@ -657,7 +785,10 @@ export type TMDB_V3_CLIENT_TYPE = {
   >;
   person_translations: TMDB_METHOD_TYPE<
     { person_id: number; language?: string },
-    { id: number; translations: import("./TMDB_TRANSLATION_TYPE").TMDB_TRANSLATION_TYPE[] }
+    {
+      id: number;
+      translations: import("./TMDB_TRANSLATION_TYPE").TMDB_TRANSLATION_TYPE[];
+    }
   >;
   person_tv_credits: TMDB_METHOD_TYPE<
     { person_id: number; language?: string },
@@ -690,7 +821,11 @@ export type TMDB_V3_CLIENT_TYPE = {
     import("./TMDB_COLLECTION_TYPE").TMDB_COLLECTION_TYPE
   >;
   collection_images: TMDB_METHOD_TYPE<
-    { collection_id: number; language?: string; include_image_language?: string },
+    {
+      collection_id: number;
+      language?: string;
+      include_image_language?: string;
+    },
     {
       id: number;
       backdrops: import("./TMDB_IMAGE_TYPE").TMDB_IMAGE_TYPE[];
@@ -699,7 +834,10 @@ export type TMDB_V3_CLIENT_TYPE = {
   >;
   collection_translations: TMDB_METHOD_TYPE<
     { collection_id: number; language?: string },
-    { id: number; translations: import("./TMDB_TRANSLATION_TYPE").TMDB_TRANSLATION_TYPE[] }
+    {
+      id: number;
+      translations: import("./TMDB_TRANSLATION_TYPE").TMDB_TRANSLATION_TYPE[];
+    }
   >;
 
   // ---- companies ----
@@ -748,7 +886,12 @@ export type TMDB_V3_CLIENT_TYPE = {
     import("./TMDB_KEYWORD_DETAIL_TYPE").TMDB_KEYWORD_DETAIL_TYPE
   >;
   keyword_movies: TMDB_METHOD_TYPE<
-    { keyword_id: number; language?: string; page?: number; include_adult?: boolean },
+    {
+      keyword_id: number;
+      language?: string;
+      page?: number;
+      include_adult?: boolean;
+    },
     import("./TMDB_PAGINATED_TYPE").TMDB_PAGINATED_TYPE<
       import("./TMDB_MOVIE_LISTING_TYPE").TMDB_MOVIE_LISTING_TYPE
     >
@@ -826,49 +969,96 @@ export type TMDB_V3_CLIENT_TYPE = {
     import("./TMDB_ACCOUNT_TYPE").TMDB_ACCOUNT_TYPE
   >;
   account_favorite_movies: TMDB_METHOD_TYPE<
-    { account_id?: number; session_id?: string; language?: string; page?: number; sort_by?: string },
+    {
+      account_id?: number;
+      session_id?: string;
+      language?: string;
+      page?: number;
+      sort_by?: string;
+    },
     import("./TMDB_PAGINATED_TYPE").TMDB_PAGINATED_TYPE<
       import("./TMDB_ACCOUNT_TYPE").TMDB_ACCOUNT_FAVORITE_MOVIE_TYPE
     >
   >;
   account_favorite_tv: TMDB_METHOD_TYPE<
-    { account_id?: number; session_id?: string; language?: string; page?: number; sort_by?: string },
+    {
+      account_id?: number;
+      session_id?: string;
+      language?: string;
+      page?: number;
+      sort_by?: string;
+    },
     import("./TMDB_PAGINATED_TYPE").TMDB_PAGINATED_TYPE<
       import("./TMDB_ACCOUNT_TYPE").TMDB_ACCOUNT_FAVORITE_TV_TYPE
     >
   >;
   account_lists: TMDB_METHOD_TYPE<
-    { account_id?: number; session_id?: string; language?: string; page?: number },
+    {
+      account_id?: number;
+      session_id?: string;
+      language?: string;
+      page?: number;
+    },
     import("./TMDB_PAGINATED_TYPE").TMDB_PAGINATED_TYPE<
       import("./TMDB_ACCOUNT_TYPE").TMDB_ACCOUNT_LIST_TYPE
     >
   >;
   account_rated_movies: TMDB_METHOD_TYPE<
-    { account_id?: number; session_id?: string; language?: string; page?: number; sort_by?: string },
+    {
+      account_id?: number;
+      session_id?: string;
+      language?: string;
+      page?: number;
+      sort_by?: string;
+    },
     import("./TMDB_PAGINATED_TYPE").TMDB_PAGINATED_TYPE<
       import("./TMDB_ACCOUNT_TYPE").TMDB_ACCOUNT_RATED_MOVIE_TYPE
     >
   >;
   account_rated_tv: TMDB_METHOD_TYPE<
-    { account_id?: number; session_id?: string; language?: string; page?: number; sort_by?: string },
+    {
+      account_id?: number;
+      session_id?: string;
+      language?: string;
+      page?: number;
+      sort_by?: string;
+    },
     import("./TMDB_PAGINATED_TYPE").TMDB_PAGINATED_TYPE<
       import("./TMDB_ACCOUNT_TYPE").TMDB_ACCOUNT_RATED_TV_TYPE
     >
   >;
   account_rated_tv_episodes: TMDB_METHOD_TYPE<
-    { account_id?: number; session_id?: string; language?: string; page?: number; sort_by?: string },
+    {
+      account_id?: number;
+      session_id?: string;
+      language?: string;
+      page?: number;
+      sort_by?: string;
+    },
     import("./TMDB_PAGINATED_TYPE").TMDB_PAGINATED_TYPE<
       import("./TMDB_ACCOUNT_TYPE").TMDB_ACCOUNT_RATED_TV_EPISODE_TYPE
     >
   >;
   account_watchlist_movies: TMDB_METHOD_TYPE<
-    { account_id?: number; session_id?: string; language?: string; page?: number; sort_by?: string },
+    {
+      account_id?: number;
+      session_id?: string;
+      language?: string;
+      page?: number;
+      sort_by?: string;
+    },
     import("./TMDB_PAGINATED_TYPE").TMDB_PAGINATED_TYPE<
       import("./TMDB_ACCOUNT_TYPE").TMDB_ACCOUNT_WATCHLIST_MOVIE_TYPE
     >
   >;
   account_watchlist_tv: TMDB_METHOD_TYPE<
-    { account_id?: number; session_id?: string; language?: string; page?: number; sort_by?: string },
+    {
+      account_id?: number;
+      session_id?: string;
+      language?: string;
+      page?: number;
+      sort_by?: string;
+    },
     import("./TMDB_PAGINATED_TYPE").TMDB_PAGINATED_TYPE<
       import("./TMDB_ACCOUNT_TYPE").TMDB_ACCOUNT_WATCHLIST_TV_TYPE
     >
@@ -930,19 +1120,34 @@ export type TMDB_V3_CLIENT_TYPE = {
 
   // ---- guest session reads ----
   guest_session_rated_movies: TMDB_METHOD_TYPE<
-    { guest_session_id: string; language?: string; page?: number; sort_by?: string },
+    {
+      guest_session_id: string;
+      language?: string;
+      page?: number;
+      sort_by?: string;
+    },
     import("./TMDB_PAGINATED_TYPE").TMDB_PAGINATED_TYPE<
       import("./TMDB_ACCOUNT_TYPE").TMDB_ACCOUNT_RATED_MOVIE_TYPE
     >
   >;
   guest_session_rated_tv: TMDB_METHOD_TYPE<
-    { guest_session_id: string; language?: string; page?: number; sort_by?: string },
+    {
+      guest_session_id: string;
+      language?: string;
+      page?: number;
+      sort_by?: string;
+    },
     import("./TMDB_PAGINATED_TYPE").TMDB_PAGINATED_TYPE<
       import("./TMDB_ACCOUNT_TYPE").TMDB_ACCOUNT_RATED_TV_TYPE
     >
   >;
   guest_session_rated_tv_episodes: TMDB_METHOD_TYPE<
-    { guest_session_id: string; language?: string; page?: number; sort_by?: string },
+    {
+      guest_session_id: string;
+      language?: string;
+      page?: number;
+      sort_by?: string;
+    },
     import("./TMDB_PAGINATED_TYPE").TMDB_PAGINATED_TYPE<
       import("./TMDB_ACCOUNT_TYPE").TMDB_ACCOUNT_RATED_TV_EPISODE_TYPE
     >
@@ -1010,12 +1215,24 @@ export type TMDB_V3_CLIENT_TYPE = {
     import("./TMDB_STATUS_RESPONSE_TYPE").TMDB_STATUS_RESPONSE_TYPE
   >;
   rate_episode: TMDB_METHOD_TYPE<
-    { tv_id: number; season_number: number; episode_number: number; session_id?: string; guest_session_id?: string },
+    {
+      tv_id: number;
+      season_number: number;
+      episode_number: number;
+      session_id?: string;
+      guest_session_id?: string;
+    },
     import("./TMDB_STATUS_RESPONSE_TYPE").TMDB_STATUS_RESPONSE_TYPE,
     { value: number }
   >;
   delete_episode_rating: TMDB_METHOD_TYPE<
-    { tv_id: number; season_number: number; episode_number: number; session_id?: string; guest_session_id?: string },
+    {
+      tv_id: number;
+      season_number: number;
+      episode_number: number;
+      session_id?: string;
+      guest_session_id?: string;
+    },
     import("./TMDB_STATUS_RESPONSE_TYPE").TMDB_STATUS_RESPONSE_TYPE
   >;
 };

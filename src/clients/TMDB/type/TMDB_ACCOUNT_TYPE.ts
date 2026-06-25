@@ -92,14 +92,12 @@ export type TMDB_ACCOUNT_RATED_TV_EPISODE_TYPE = {
 
 // A single entry in the account favorite-movies /
 // favorite-tv responses.
-export type TMDB_ACCOUNT_FAVORITE_MOVIE_TYPE =
-  TMDB_ACCOUNT_RATED_MOVIE_TYPE;
+export type TMDB_ACCOUNT_FAVORITE_MOVIE_TYPE = TMDB_ACCOUNT_RATED_MOVIE_TYPE;
 export type TMDB_ACCOUNT_FAVORITE_TV_TYPE = TMDB_ACCOUNT_RATED_TV_TYPE;
 
 // A single entry in the account watchlist-movies /
 // watchlist-tv responses.
-export type TMDB_ACCOUNT_WATCHLIST_MOVIE_TYPE =
-  TMDB_ACCOUNT_RATED_MOVIE_TYPE;
+export type TMDB_ACCOUNT_WATCHLIST_MOVIE_TYPE = TMDB_ACCOUNT_RATED_MOVIE_TYPE;
 export type TMDB_ACCOUNT_WATCHLIST_TV_TYPE = TMDB_ACCOUNT_RATED_TV_TYPE;
 
 // =============================================================================

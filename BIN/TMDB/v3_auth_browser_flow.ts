@@ -75,8 +75,7 @@ const tmdb = client_tmdb({ accessToken: access_token });
 // step 1 — mint a request token
 // =============================================================================
 
-const { request_token, expires_at } =
-  await tmdb.v3.auth_create_request_token();
+const { request_token, expires_at } = await tmdb.v3.auth_create_request_token();
 
 console.log("\nstep 1 — request token issued");
 console.log("  expires at:", expires_at);

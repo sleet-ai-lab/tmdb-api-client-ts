@@ -12,6 +12,9 @@ import { TMDB_CLIENT } from "./client";
 
 const result = await TMDB_CLIENT.v3.watch_providers_regions({});
 console.log("regions:", result.results.length);
-console.log("US:", result.results.find((r) => r.iso_3166_1 === "US"));
+console.log(
+  "US:",
+  result.results.find((r) => r.iso_3166_1 === "US"),
+);
 
 // =============================================================================

@@ -167,7 +167,9 @@ export const build_guest_session_v3_methods_fun = (
   deps: TMDB_REQUEST_DEPS_TYPE,
 ): Pick<
   TMDB_V3_CLIENT_TYPE,
-  "guest_session_rated_movies" | "guest_session_rated_tv" | "guest_session_rated_tv_episodes"
+  | "guest_session_rated_movies"
+  | "guest_session_rated_tv"
+  | "guest_session_rated_tv_episodes"
 > => {
   return {
     guest_session_rated_movies: async (params) => {
@@ -188,9 +190,7 @@ export const build_guest_session_v3_methods_fun = (
       );
     },
     guest_session_rated_tv: async (params) => {
-      return tmdb_request_fun<
-        TMDB_PAGINATED_TYPE<TMDB_ACCOUNT_RATED_TV_TYPE>
-      >(
+      return tmdb_request_fun<TMDB_PAGINATED_TYPE<TMDB_ACCOUNT_RATED_TV_TYPE>>(
         deps,
         TMDB_ENDPOINTS_V3.GUEST_SESSION_RATED_TV,
         { guest_session_id: params.guest_session_id },

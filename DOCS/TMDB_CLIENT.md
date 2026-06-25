@@ -39,16 +39,16 @@ type TMDB_CLIENT_CONFIG_TYPE = {
 };
 ```
 
-| Field             | Required | Purpose                                                                                                                                                                                                                                                                       |
-| ----------------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Field             | Required | Purpose                                                                                                                                                                                                                                                                             |
+| ----------------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `accessToken`     | yes      | Your Read Access Token from [TMDB API settings](https://www.themoviedb.org/settings/api). TMDB calls this a "v4 token" — it's their standard bearer credential and works for both v3 and v4 reads. Sent as `Authorization: Bearer …` on every call unless `userAccessToken` is set. |
-| `userAccessToken` | no       | A v4 user access token (write scope) from `bin/TMDB/v4_auth_browser_flow.ts`. When set, it overrides `accessToken` as the bearer credential for v4 calls. Pair with `sessionId` and `accountId` to also enable v3 writes.                                                       |
-| `sessionId`       | no       | A v3 user session id from `bin/TMDB/v3_auth_browser_flow.ts` (or the v4 flow's last step). When set, the per-method `session_id` param is no longer required — the client injects it into the query string for v3 write endpoints.                                              |
-| `accountId`       | no       | The v3 account id that pairs with `sessionId`. When set, the per-method `account_id` param is no longer required — the client injects it into the URL path (and as a query param where applicable).                                                                              |
-| `apiKey`          | no       | The legacy v3 API key (sent as `?api_key=…`). Only needed for the few endpoints that don't accept bearer auth.                                                                                                                                                                |
-| `baseUrlV3`       | no       | Override the v3 base URL. Defaults to `https://api.themoviedb.org/3`.                                                                                                                                                                                                         |
-| `baseUrlV4`       | no       | Override the v4 base URL. Defaults to `https://api.themoviedb.org/4`.                                                                                                                                                                                                         |
-| `validate`        | no       | When `true` (default), parsed responses are run through their per-endpoint zod schemas and a `TMDBValidationError` is thrown on mismatch. Set to `false` to skip validation.                                                                                             |
+| `userAccessToken` | no       | A v4 user access token (write scope) from `bin/TMDB/v4_auth_browser_flow.ts`. When set, it overrides `accessToken` as the bearer credential for v4 calls. Pair with `sessionId` and `accountId` to also enable v3 writes.                                                           |
+| `sessionId`       | no       | A v3 user session id from `bin/TMDB/v3_auth_browser_flow.ts` (or the v4 flow's last step). When set, the per-method `session_id` param is no longer required — the client injects it into the query string for v3 write endpoints.                                                  |
+| `accountId`       | no       | The v3 account id that pairs with `sessionId`. When set, the per-method `account_id` param is no longer required — the client injects it into the URL path (and as a query param where applicable).                                                                                 |
+| `apiKey`          | no       | The legacy v3 API key (sent as `?api_key=…`). Only needed for the few endpoints that don't accept bearer auth.                                                                                                                                                                      |
+| `baseUrlV3`       | no       | Override the v3 base URL. Defaults to `https://api.themoviedb.org/3`.                                                                                                                                                                                                               |
+| `baseUrlV4`       | no       | Override the v4 base URL. Defaults to `https://api.themoviedb.org/4`.                                                                                                                                                                                                               |
+| `validate`        | no       | When `true` (default), parsed responses are run through their per-endpoint zod schemas and a `TMDBValidationError` is thrown on mismatch. Set to `false` to skip validation.                                                                                                        |
 
 ### Getting tokens
 
@@ -205,7 +205,9 @@ const tvCerts = await tmdb.v3.certification_tv_list();
 const config = await tmdb.v3.configuration();
 const countries = await tmdb.v3.configuration_countries();
 const languages = await tmdb.v3.configuration_languages();
-const watchProviders = await tmdb.v3.watch_providers_movie({ watch_region: "US" });
+const watchProviders = await tmdb.v3.watch_providers_movie({
+  watch_region: "US",
+});
 const watchRegions = await tmdb.v3.watch_providers_regions();
 ```
 

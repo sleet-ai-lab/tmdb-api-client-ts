@@ -164,10 +164,7 @@ const Z_TV_SEASON_ACCOUNT_STATES_RESPONSE = z.object({
     z.object({
       id: z.number(),
       episode_number: z.number(),
-      rated: z.union([
-        z.object({ value: z.number() }),
-        z.boolean(),
-      ]),
+      rated: z.union([z.object({ value: z.number() }), z.boolean()]),
     }),
   ),
 }) satisfies z.ZodType<{
@@ -474,7 +471,11 @@ export const build_tv_v3_methods_fun = (
           known_for_department: string;
           popularity: number;
           profile_path: string | null;
-          roles: { credit_id: string; character: string; episode_count: number }[];
+          roles: {
+            credit_id: string;
+            character: string;
+            episode_count: number;
+          }[];
           total_episode_count: number;
           order: number;
         }[];
@@ -625,7 +626,11 @@ export const build_tv_v3_methods_fun = (
     tv_screened_theatrically: async (params) => {
       return tmdb_request_fun<{
         id: number;
-        results: { id: number; episode_number: number; season_number: number }[];
+        results: {
+          id: number;
+          episode_number: number;
+          season_number: number;
+        }[];
       }>(
         deps,
         TMDB_ENDPOINTS_V3.TV_SCREENED_THEATRICALLY,
@@ -727,7 +732,11 @@ export const build_tv_v3_methods_fun = (
           known_for_department: string;
           popularity: number;
           profile_path: string | null;
-          roles: { credit_id: string; character: string; episode_count: number }[];
+          roles: {
+            credit_id: string;
+            character: string;
+            episode_count: number;
+          }[];
           total_episode_count: number;
           order: number;
         }[];
@@ -987,7 +996,9 @@ export const build_tv_v3_methods_fun = (
       );
     },
     tv_episode_group: async (params) => {
-      return tmdb_request_fun<import("../../type/TMDB_TV_EPISODE_GROUP_TYPE").TMDB_TV_EPISODE_GROUP_DETAIL_TYPE>(
+      return tmdb_request_fun<
+        import("../../type/TMDB_TV_EPISODE_GROUP_TYPE").TMDB_TV_EPISODE_GROUP_DETAIL_TYPE
+      >(
         deps,
         TMDB_ENDPOINTS_V3.TV_EPISODE_GROUP,
         { tv_episode_group_id: params.tv_episode_group_id },

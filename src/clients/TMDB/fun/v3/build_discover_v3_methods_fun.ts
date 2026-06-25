@@ -65,8 +65,7 @@ export const build_discover_v3_methods_fun = (
             without_watch_providers: params.without_watch_providers,
             with_release_type: params.with_release_type,
             watch_region: params.watch_region,
-            with_watch_monetization_types:
-              params.with_watch_monetization_types,
+            with_watch_monetization_types: params.with_watch_monetization_types,
             certification: params.certification,
             "certification.gte": params["certification.gte"],
             "certification.lte": params["certification.lte"],
@@ -108,8 +107,7 @@ export const build_discover_v3_methods_fun = (
             with_status: params.with_status,
             with_type: params.with_type,
             watch_region: params.watch_region,
-            with_watch_monetization_types:
-              params.with_watch_monetization_types,
+            with_watch_monetization_types: params.with_watch_monetization_types,
             include_null_first_air_dates: params.include_null_first_air_dates,
             screened_theatrically: params.screened_theatrically,
           },

@@ -14,9 +14,7 @@ import { build_credits_v3_methods_fun } from "./v3/build_credits_v3_methods_fun"
 import { build_discover_v3_methods_fun } from "./v3/build_discover_v3_methods_fun";
 import { build_find_v3_methods_fun } from "./v3/build_find_v3_methods_fun";
 import { build_genres_v3_methods_fun } from "./v3/build_keywords_v3_methods_fun";
-import {
-  build_guest_session_v3_methods_fun,
-} from "./v3/build_authentication_v3_methods_fun";
+import { build_guest_session_v3_methods_fun } from "./v3/build_authentication_v3_methods_fun";
 import { build_keywords_v3_methods_fun } from "./v3/build_keywords_v3_methods_fun";
 import { build_lists_v3_methods_fun } from "./v3/build_lists_v3_methods_fun";
 import { build_movies_v3_methods_fun } from "./v3/build_movies_v3_methods_fun";

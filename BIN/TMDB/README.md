@@ -218,10 +218,11 @@ via the v3 API given only a session_id.
 `v4_auth_browser_flow` walks the v4 user-auth flow (request
 token → approve → access_token → session_id) and writes the
 resulting `TMDB_V4_USER_ACCESS_TOKEN` + `TMDB_V3_SESSION_ID`
-+ `TMDB_V3_ACCOUNT_ID` to `.env`. The v4 flow also gives you
-the account_id automatically. **Prefer the v4 flow** — it
-gets you a write-scope v4 access token, a v3-compatible
-session_id, and the account_id in one go.
+
+- `TMDB_V3_ACCOUNT_ID` to `.env`. The v4 flow also gives you
+  the account_id automatically. **Prefer the v4 flow** — it
+  gets you a write-scope v4 access token, a v3-compatible
+  session_id, and the account_id in one go.
 
 `v3_auth_guest_session` mints a rate-only guest session; no
 browser approval needed.

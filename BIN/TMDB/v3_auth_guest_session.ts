@@ -10,8 +10,7 @@ import { TMDB_CLIENT } from "./client";
 
 // =============================================================================
 
-const { guest_session_id } =
-  await TMDB_CLIENT.v3.auth_create_guest_session();
+const { guest_session_id } = await TMDB_CLIENT.v3.auth_create_guest_session();
 console.log("guest session id:", guest_session_id);
 console.log("(a fresh guest session has no rated titles yet)");
 

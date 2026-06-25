@@ -12,11 +12,14 @@ import { TMDB_CLIENT } from "./client";
 
 // =============================================================================
 
-const result = await TMDB_CLIENT.v4.auth_create_request_token(
-  { redirect_to: "https://example.com/auth/callback" },
-);
+const result = await TMDB_CLIENT.v4.auth_create_request_token({
+  redirect_to: "https://example.com/auth/callback",
+});
 console.log("status:", result.status_code, result.status_message);
 console.log("request_token:", result.request_token);
-console.log("approve at:", `https://www.themoviedb.org/authenticate/${result.request_token}`);
+console.log(
+  "approve at:",
+  `https://www.themoviedb.org/authenticate/${result.request_token}`,
+);
 
 // =============================================================================

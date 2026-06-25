@@ -20,7 +20,10 @@ const TMDB_CERTIFICATION_TYPE_Z_CONST = z.object({
 // `GET /v3/certification/{movie|tv}/list` response — a map
 // from country code to certification list.
 export const TMDB_CERTIFICATION_LIST_TYPE_Z_CONST = z.object({
-  certifications: z.record(z.string(), z.array(TMDB_CERTIFICATION_TYPE_Z_CONST)),
+  certifications: z.record(
+    z.string(),
+    z.array(TMDB_CERTIFICATION_TYPE_Z_CONST),
+  ),
 }) satisfies z.ZodType<TMDB_CERTIFICATION_LIST_TYPE>;
 
 // =============================================================================

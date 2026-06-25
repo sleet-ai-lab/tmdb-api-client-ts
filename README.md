@@ -11,6 +11,7 @@ develop and publish this package
 ```sh
 bun install
 bun run typecheck
+bun update --latest
 bunx prettier . --write
 # publish
 # bun run build
@@ -25,9 +26,9 @@ bun publish --access public
 this package contains some logic for interacting with a tmdb's api
 
 client_tmdb
+
 - `src/clients/TMDB`
 - [DOCS/TMDB_CLIENT.md](./DOCS/TMDB_CLIENT.md)
-
 
 ==================
 <br/>
