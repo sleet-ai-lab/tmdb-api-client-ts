@@ -6,7 +6,7 @@ Database](https://www.themoviedb.org/) API. It lives at
 root.
 
 ```ts
-import { client_tmdb } from "graphytos-cinema-api-ts";
+import { client_tmdb } from "@sleet-ai/tmdb-api-client";
 ```
 
 The client is environment-agnostic — no `Bun.env` reads, no implicit
@@ -71,7 +71,7 @@ type TMDB_CLIENT_CONFIG_TYPE = {
 ## Creating a client
 
 ```ts
-import { client_tmdb } from "graphytos-cinema-api-ts";
+import { client_tmdb } from "@sleet-ai/tmdb-api-client";
 
 const tmdb = client_tmdb({
   accessToken: process.env.TMDB_ACCESS_TOKEN!,
@@ -473,7 +473,7 @@ Every method throws a `TMDBError` when the request fails. The error
 is built from the parsed `TMDB_ERROR_TYPE` body returned by TMDB:
 
 ```ts
-import { TMDBError } from "graphytos-cinema-api-ts";
+import { TMDBError } from "@sleet-ai/tmdb-api-client";
 
 try {
   const movie = await tmdb.v3.movie_details({ movie_id: 99999999 });
@@ -496,7 +496,7 @@ zod schema. This usually means the TMDB API contract has drifted
 and a local type needs updating.
 
 ```ts
-import { TMDBValidationError } from "graphytos-cinema-api-ts";
+import { TMDBValidationError } from "@sleet-ai/tmdb-api-client";
 
 try {
   const movie = await tmdb.v3.movie_details({ movie_id: 550 });
